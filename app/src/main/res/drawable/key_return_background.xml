@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:bottom="0dp" android:end="0dp" android:right="0dp" android:start="0dp">
+        <color android:color="#1A73E9" />
+    </item>
+    <item android:drawable="@drawable/action_return" />
+</layer-list>

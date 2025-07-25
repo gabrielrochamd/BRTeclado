@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_alignParentBottom="true">
+
+    <android.inputmethodservice.KeyboardView
+        android:id="@+id/keyboardView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="?attr/keyboardBackgroundTint"
+        android:keyBackground="@drawable/key_background"
+        android:keyPreviewHeight="64dp"
+        android:keyPreviewLayout="@layout/key_preview"
+        android:keyPreviewOffset="0dp"
+        android:keyTextColor="?attr/keyboardTextColor"
+        android:keyTextSize="18sp"
+        android:shadowRadius="0"
+        android:theme="@style/Theme.BRTeclado" />
+</FrameLayout>

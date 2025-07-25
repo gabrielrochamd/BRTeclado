@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Action keys. -->
+    <item android:state_pressed="true">
+        <shape>
+            <corners android:radius="8dp" />
+            <solid android:color="#1A73E9" />
+        </shape>
+    </item>
+
+    <!-- Toggle keys. Use checkable/checked state. -->
+    <item android:state_checkable="true" android:state_checked="false" android:state_pressed="false">
+        <shape>
+            <corners android:radius="8dp" />
+            <solid android:color="?attr/keyModifierBackgroundColor" />
+        </shape>
+    </item>
+    <item android:state_checkable="true" android:state_checked="true">
+        <shape>
+            <corners android:radius="8dp" />
+            <solid android:color="?attr/keyModifierCheckedBackgroundColor" />
+        </shape>
+    </item>
+
+    <!-- Empty background keys. -->
+    <item android:state_empty="true">
+        <shape>
+            <corners android:radius="8dp" />
+            <solid android:color="@android:color/transparent" />
+        </shape>
+    </item>
+
+    <item android:state_window_focused="true">
+        <shape>
+            <corners android:radius="8dp" />
+            <solid android:color="@color/white" />
+        </shape>
+    </item>
+
+    <!-- Normal keys. -->
+    <item>
+        <shape>
+            <corners android:radius="8dp" />
+            <solid android:color="?attr/keyBackgroundColor" />
+        </shape>
+    </item>
+</selector>
