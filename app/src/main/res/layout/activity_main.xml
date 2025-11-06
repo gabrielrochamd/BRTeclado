@@ -5,9 +5,9 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:backgroundTint="?android:colorBackground"
     android:orientation="vertical"
-    tools:context=".MainActivity"
-    android:backgroundTint="?android:colorBackground">
+    tools:context=".MainActivity">
 
     <TextView
         android:id="@+id/textView"
@@ -15,15 +15,10 @@
         android:layout_height="wrap_content"
         android:text="Teste o teclado" />
 
-    <com.google.android.material.textfield.TextInputLayout
+    <EditText
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
-
-        <com.google.android.material.textfield.TextInputEditText
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Teste o teclado" />
-    </com.google.android.material.textfield.TextInputLayout>
+        android:layout_height="wrap_content"
+        android:hint="Teste o teclado" />
 
     <EditText
         android:id="@+id/editTextText2"

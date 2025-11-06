@@ -1,0 +1,636 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/keyboardView2"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/keyboardBackgroundTint"
+    android:divider="@drawable/divider_horizontal"
+    android:orientation="vertical"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp"
+    android:showDividers="beginning|end|middle">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_horizontal"
+        android:orientation="horizontal">
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="2" />
+
+        <Button
+            android:id="@+id/buttonAcute"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="32dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:drawablePadding="0dp"
+            android:padding="0dp"
+            android:text="@string/key_acute"
+            android:textColor="?attr/keyboardTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/buttonQ"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="32dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:drawablePadding="0dp"
+            android:padding="0dp"
+            android:text="@string/key_q"
+            android:textColor="?attr/keyboardTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/buttonW"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="32dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:drawablePadding="0dp"
+            android:padding="0dp"
+            android:text="@string/key_w"
+            android:textColor="?attr/keyboardTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/buttonZ"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="32dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:drawablePadding="0dp"
+            android:padding="0dp"
+            android:text="@string/key_z"
+            android:textColor="?attr/keyboardTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/buttonX"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="32dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:drawablePadding="0dp"
+            android:padding="0dp"
+            android:text="@string/key_x"
+            android:textColor="?attr/keyboardTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/buttonK"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="32dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:drawablePadding="0dp"
+            android:padding="0dp"
+            android:text="@string/key_k"
+            android:textColor="?attr/keyboardTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/buttonY"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="32dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:drawablePadding="0dp"
+            android:padding="0dp"
+            android:text="@string/key_y"
+            android:textColor="?attr/keyboardTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/buttonJ"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="32dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:drawablePadding="0dp"
+            android:padding="0dp"
+            android:text="@string/key_j"
+            android:textColor="?attr/keyboardTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/buttonTilde"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="32dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:drawablePadding="0dp"
+            android:padding="0dp"
+            android:text="@string/key_tilde"
+            android:textColor="?attr/keyboardTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="2" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:divider="@drawable/divider_vertical"
+        android:gravity="center_horizontal"
+        android:weightSum="22">
+
+        <Button
+            android:id="@+id/buttonB"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="32dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:drawablePadding="0dp"
+            android:padding="0dp"
+            android:text="@string/key_b"
+            android:textColor="?attr/keyboardTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/buttonF"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="32dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:drawablePadding="0dp"
+            android:padding="0dp"
+            android:text="@string/key_f"
+            android:textColor="?attr/keyboardTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/buttonC"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="32dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:drawablePadding="0dp"
+            android:padding="0dp"
+            android:text="@string/key_c"
+            android:textColor="?attr/keyboardTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/buttonH"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="32dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:drawablePadding="0dp"
+            android:padding="0dp"
+            android:text="@string/key_h"
+            android:textColor="?attr/keyboardTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/buttonL"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="32dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:drawablePadding="0dp"
+            android:padding="0dp"
+            android:text="@string/key_l"
+            android:textColor="?attr/keyboardTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/buttonG"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="32dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:drawablePadding="0dp"
+            android:padding="0dp"
+            android:text="@string/key_g"
+            android:textColor="?attr/keyboardTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/buttonV"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="32dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:drawablePadding="0dp"
+            android:padding="0dp"
+            android:text="@string/key_v"
+            android:textColor="?attr/keyboardTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/buttonU"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="32dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:drawablePadding="0dp"
+            android:padding="0dp"
+            android:text="@string/key_u"
+            android:textColor="?attr/keyboardTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:divider="@drawable/divider_vertical"
+        android:gravity="center_horizontal"
+        android:weightSum="22">
+
+
+        <Button
+            android:id="@+id/buttonA"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="32dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:drawablePadding="0dp"
+            android:padding="0dp"
+            android:text="@string/key_a"
+            android:textColor="?attr/keyboardTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/buttonS"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="32dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:drawablePadding="0dp"
+            android:padding="0dp"
+            android:text="@string/key_s"
+            android:textColor="?attr/keyboardTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/buttonE"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="32dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:drawablePadding="0dp"
+            android:padding="0dp"
+            android:text="@string/key_e"
+            android:textColor="?attr/keyboardTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/buttonI"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="32dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:drawablePadding="0dp"
+            android:padding="0dp"
+            android:text="@string/key_i"
+            android:textColor="?attr/keyboardTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/buttonO"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="32dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:drawablePadding="0dp"
+            android:padding="0dp"
+            android:text="@string/key_o"
+            android:textColor="?attr/keyboardTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/buttonR"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="32dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:drawablePadding="0dp"
+            android:padding="0dp"
+            android:text="@string/key_r"
+            android:textColor="?attr/keyboardTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/buttonN"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="32dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:drawablePadding="0dp"
+            android:padding="0dp"
+            android:text="@string/key_n"
+            android:textColor="?attr/keyboardTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/buttonT"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="32dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:drawablePadding="0dp"
+            android:padding="0dp"
+            android:text="@string/key_t"
+            android:textColor="?attr/keyboardTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical">
+
+
+        <ImageButton
+            android:id="@+id/imageButtonShift"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="48dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="2dp"
+            android:background="@drawable/key_background"
+            android:backgroundTint="?attr/keyModifierBackgroundColor"
+            android:contentDescription="@string/label_shift"
+            android:src="@drawable/shift" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="-26dp"
+            android:layout_marginEnd="4dp"
+            android:layout_weight="2" />
+
+        <Button
+            android:id="@+id/buttonD"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="32dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:drawablePadding="0dp"
+            android:padding="0dp"
+            android:text="@string/key_d"
+            android:textColor="?attr/keyboardTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/buttonM"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="32dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:drawablePadding="0dp"
+            android:padding="0dp"
+            android:text="@string/key_m"
+            android:textColor="?attr/keyboardTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/buttonP"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="32dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:drawablePadding="0dp"
+            android:padding="0dp"
+            android:text="@string/key_p"
+            android:textColor="?attr/keyboardTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/buttonCedil"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="32dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:drawablePadding="0dp"
+            android:padding="0dp"
+            android:text="@string/key_cedil"
+            android:textColor="?attr/keyboardTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/buttonCircumFlex"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="32dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:drawablePadding="0dp"
+            android:padding="0dp"
+            android:text="@string/key_caret"
+            android:textColor="?attr/keyboardTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/buttonGrave"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="32dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:drawablePadding="0dp"
+            android:padding="0dp"
+            android:text="@string/key_grave"
+            android:textColor="?attr/keyboardTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="-26dp"
+            android:layout_weight="2" />
+
+        <ImageButton
+            android:id="@+id/imageButtonBackspace"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="48dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="2dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:backgroundTint="?attr/keyModifierBackgroundColor"
+            android:contentDescription="@string/label_backspace"
+            android:src="@drawable/delete" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical">
+
+        <Button
+            android:id="@+id/buttonNumbers"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="48dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:backgroundTint="?attr/keyModifierBackgroundColor"
+            android:contentDescription="@string/label_numeric"
+            android:drawablePadding="0dp"
+            android:padding="0dp"
+            android:text="@string/key_numeric"
+            android:textColor="?attr/keyboardTextColor"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/buttonComma"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="32dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:drawablePadding="0dp"
+            android:padding="0dp"
+            android:text="@string/key_comma"
+            android:textColor="?attr/keyboardTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/imageButtonSpace"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:layout_weight="12"
+            android:background="@drawable/key_background"
+            android:contentDescription="@string/label_space"
+            android:src="@drawable/space" />
+
+        <Button
+            android:id="@+id/buttonDot"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="32dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:drawablePadding="0dp"
+            android:padding="0dp"
+            android:text="@string/key_period"
+            android:textColor="?attr/keyboardTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/imageButtonEnter"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="48dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/key_background"
+            android:backgroundTint="#1A73E9"
+            android:contentDescription="@string/label_enter"
+            android:src="@drawable/action_return" />
+
+    </LinearLayout>
+</LinearLayout>

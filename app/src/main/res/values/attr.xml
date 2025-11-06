@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <attr name="keyBackgroundColor" format="reference|color" />
     <attr name="keyActionBackgroundColor" format="reference|color" />
-    <attr name="keyShiftOnBackgroundColor" format="reference|color" />
-    <attr name="keyModifierBackgroundColor" format="reference|color" />
-    <attr name="keyModifierCheckedBackgroundColor" format="reference|color" />
+    <attr name="keyBackgroundColor" format="reference|color" />
     <attr name="keyboardBackgroundTint" format="reference|color" />
     <attr name="keyboardTextColor" format="reference|color" />
+    <attr name="keyModifierBackgroundColor" format="reference|color" />
+    <attr name="keyModifierCheckedBackgroundColor" format="reference|color" />
+    <attr name="keyPressedBackgroundColor" format="reference|color" />
+    <attr name="keyShiftOnBackgroundColor" format="reference|color" />
 </resources>
