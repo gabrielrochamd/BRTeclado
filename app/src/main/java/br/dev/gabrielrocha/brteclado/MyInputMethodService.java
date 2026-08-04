@@ -1,145 +1,86 @@
 package br.dev.gabrielrocha.brteclado;
 
-import android.content.Context;
-import android.content.res.Resources;
+import android.graphics.Color;
 import android.inputmethodservice.InputMethodService;
-import android.inputmethodservice.Keyboard;
-import android.inputmethodservice.KeyboardView;
-import android.os.Build;
-import android.os.VibrationEffect;
-import android.os.Vibrator;
 import android.text.InputType;
-import android.util.DisplayMetrics;
-import android.util.TypedValue;
+import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
-import android.view.View;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
 
-import java.util.Arrays;
+import br.dev.gabrielrocha.brteclado.model.Key;
+import br.dev.gabrielrocha.brteclado.model.Keyboard;
+import br.dev.gabrielrocha.brteclado.model.ShiftState;
+import br.dev.gabrielrocha.brteclado.view.KeyboardView;
+import br.dev.gabrielrocha.brteclado.view.OnKeyboardActionListener;
 
-public class MyInputMethodService extends InputMethodService implements KeyboardView.OnKeyboardActionListener {
-    private boolean caps = true;
-    private boolean multiline = false;
-    private Keyboard keyboard;
-    private Keyboard keyboardLetter;
-    private Keyboard keyboardSymbol;
+public class MyInputMethodService extends InputMethodService implements OnKeyboardActionListener {
     private KeyboardView keyboardView;
-    private int keyboardMode = R.integer.keyboard_mode_sym;
+    private Keyboard alphabetKeyboard;
+    private Keyboard symbolsKeyboard;
+    private Keyboard numericKeyboard;
+    private Keyboard currentKeyboard;
 
     @Override
     public View onCreateInputView() {
-        // get the KeyboardView and add our Keyboard layout to it
-        FrameLayout frameLayoutRoot = (FrameLayout) getLayoutInflater().inflate(R.layout.keyboard_view, null);
-        keyboardView = frameLayoutRoot.findViewById(R.id.keyboardView);
-        DisplayMetrics displayMetrics = Resources.getSystem().getDisplayMetrics();
-        int width = displayMetrics.widthPixels;
-        int horizontalPadding = (int) (width * 0.04);
-        int verticalPadding = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 16, displayMetrics);
-        keyboardView.setPadding(horizontalPadding, verticalPadding, horizontalPadding, verticalPadding);
-        keyboardLetter = new Keyboard(this, R.xml.qwerty, R.integer.keyboard_mode_abc);
-        keyboardSymbol = new Keyboard(this, R.xml.qwerty, R.integer.keyboard_mode_sym);
-        keyboard = keyboardLetter;
-        keyboardView.setKeyboard(keyboard);
+        keyboardView = new KeyboardView(this);
+        keyboardView.setBackgroundColor(Color.parseColor("#DADCE0"));
         keyboardView.setOnKeyboardActionListener(this);
-        keyboard.setShifted(caps);
-        keyboardView.setActivated(true);
-        for (Keyboard.Key key : keyboard.getKeys()) {
-            if (Arrays.stream(key.codes).anyMatch(value -> value == -4)) {
-                key.iconPreview = null;
-                key.pressed = true;
-            }
-        }
-        keyboardView.invalidateAllKeys();
+        alphabetKeyboard = KeyboardFactory.createAlphabet();
+        symbolsKeyboard = KeyboardFactory.createSymbols();
+        numericKeyboard = KeyboardFactory.createNumeric();
+        currentKeyboard = alphabetKeyboard;
+        keyboardView.setKeyboard(currentKeyboard);
         return keyboardView;
     }
 
     @Override
-    public void onKey(int primaryCode, int[] keyCodes) {
+    public void onStartInput(EditorInfo attribute, boolean restarting) {
+        super.onStartInput(attribute, restarting);
+        if ((attribute.inputType & InputType.TYPE_MASK_CLASS) == InputType.TYPE_CLASS_NUMBER) {
+            currentKeyboard = numericKeyboard;
+        } else {
+            currentKeyboard = alphabetKeyboard;
+        }
+    }
+
+    @Override
+    public void onStartInputView(EditorInfo attribute, boolean restarting) {
+        super.onStartInputView(attribute, restarting);
+        keyboardView.setKeyboard(currentKeyboard);
+    }
+
+    @Override
+    public void onKey(Key key) {
         InputConnection ic = getCurrentInputConnection();
-        if (ic == null) return;
-        switch (primaryCode) {
-            case Keyboard.KEYCODE_DELETE:
-                CharSequence selectedText = ic.getSelectedText(0);
-                if (TextUtils.isEmpty(selectedText)) {
-                    // no selection, so delete previous character
-                    ic.deleteSurroundingText(1, 0);
-                } else {
-                    // delete the selection
-                    ic.commitText("", 1);
-                }
+        switch (key.getCode()) {
+            case Key.CODE_DELETE:
+                ic.deleteSurroundingText(1, 0);
                 break;
-            case Keyboard.KEYCODE_DONE:
-                if (multiline) {
-                    ic.commitText("\n", 1);
-                } else {
-                    ic.performEditorAction(EditorInfo.IME_ACTION_GO);
-                }
+            case Key.CODE_SHIFT:
+                currentKeyboard.toggleShift();
+                keyboardView.refresh();
                 break;
-            case Keyboard.KEYCODE_SHIFT:
-                caps = !caps;
-                keyboard.setShifted(caps);
-                keyboardView.invalidateAllKeys();
+            case Key.CODE_SYMBOLS:
+                currentKeyboard = symbolsKeyboard;
+                keyboardView.setKeyboard(currentKeyboard);
                 break;
-            case Keyboard.KEYCODE_MODE_CHANGE:
-                keyboardMode = (keyboardMode + 1) % 2;
-                if (keyboardMode == 1) {
-                    keyboard = keyboardSymbol;
-                } else {
-                    keyboard = keyboardLetter;
-                }
-                keyboardView.setKeyboard(keyboard);
-                for (Keyboard.Key key : keyboard.getKeys()) {
-                    if (Arrays.stream(key.codes).anyMatch(value -> value == -4)) {
-                        key.iconPreview = null;
-                        key.pressed = true;
-                    }
-                }
+            case Key.CODE_ALPHA:
+                currentKeyboard = alphabetKeyboard;
+                keyboardView.setKeyboard(currentKeyboard);
+                break;
+            case Key.CODE_NUMERIC:
+                currentKeyboard = numericKeyboard;
+                keyboardView.setKeyboard(currentKeyboard);
+                break;
+            case Key.CODE_ENTER:
+                // TODO: implementar comportamento da tecla Enter
                 break;
             default:
-                char code = (char) primaryCode;
-                if (Character.isLetter(code) && caps) code = Character.toUpperCase(code);
-                ic.commitText(String.valueOf(code), 1);
-                if (caps) {
-                    caps = false;
-                    keyboard.setShifted(false);
-                    keyboardView.invalidateAllKeys();
+                ic.commitText(String.valueOf((char) key.getOutputCode(currentKeyboard)), 1);
+                if (currentKeyboard.getShiftState() == ShiftState.ON) {
+                    currentKeyboard.setShiftState(ShiftState.OFF);
+                    keyboardView.refresh();
                 }
         }
-    }
-
-    @Override
-    public void onPress(int primaryCode) {
-        Vibrator vibrator = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            vibrator.vibrate(VibrationEffect.createOneShot(5, VibrationEffect.DEFAULT_AMPLITUDE));
-        } else {
-            vibrator.vibrate(5);
-        }
-    }
-
-    @Override
-    public void onRelease(int primaryCode) { }
-
-    @Override
-    public void onText(CharSequence text) { }
-
-    @Override
-    public void swipeLeft() { }
-
-    @Override
-    public void swipeRight() { }
-
-    @Override
-    public void swipeDown() { }
-
-    @Override
-    public void swipeUp() { }
-
-    @Override
-    public void onStartInputView(EditorInfo editorInfo, boolean restarting) {
-        super.onStartInputView(editorInfo, restarting);
-        multiline = Arrays.stream(new int[]{InputType.TYPE_CLASS_TEXT + InputType.TYPE_TEXT_FLAG_IME_MULTI_LINE, InputType.TYPE_CLASS_TEXT + InputType.TYPE_TEXT_FLAG_MULTI_LINE}).anyMatch(value -> value == editorInfo.inputType);
     }
 }
