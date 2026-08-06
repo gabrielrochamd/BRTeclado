@@ -58,7 +58,7 @@ public class MyInputMethodService extends InputMethodService implements OnKeyboa
                 break;
             case Key.CODE_SHIFT:
                 currentKeyboard.toggleShift();
-                keyboardView.refresh();
+                keyboardView.requestLayout();
                 break;
             case Key.CODE_SYMBOLS:
                 currentKeyboard = symbolsKeyboard;
@@ -79,7 +79,7 @@ public class MyInputMethodService extends InputMethodService implements OnKeyboa
                 ic.commitText(String.valueOf((char) key.getOutputCode(currentKeyboard)), 1);
                 if (currentKeyboard.getShiftState() == ShiftState.ON) {
                     currentKeyboard.setShiftState(ShiftState.OFF);
-                    keyboardView.refresh();
+                    keyboardView.requestLayout();
                 }
         }
     }

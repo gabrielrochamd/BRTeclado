@@ -1,5 +1,2 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <integer name="keyboard_mode_abc">0</integer>
-    <integer name="keyboard_mode_sym">1</integer>
-</resources>
+<resources></resources>
